@@ -1,0 +1,2 @@
+CBSE Class 12 question papers were not bundled as actual PDFs in the previous phase.
+This updated package focuses on separating questions and answer files for the papers that are currently included.

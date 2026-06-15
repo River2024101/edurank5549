@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduRank — Learn. Practice. Rank Up.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="style.css">
+<style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="auth-locked">
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+    <div class="container header-content">
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <div class="brand-text">
+                <div class="brand-name">EduRank</div>
+                <div class="brand-tagline">Learn. Practice. Rank Up.</div>
+            </div>
+        </div>
+        <div class="auth-btns">
+            <div class="auth-guest">
+                <button class="btn btn-secondary btn-sm btn-signin">Sign In</button>
+                <button class="btn btn-primary btn-sm btn-signup">Get Started</button>
+            </div>
+            <div class="auth-user user-info">
+                <div class="user-avatar">S</div>
+                <span class="user-name">Student</span>
+                <button class="btn btn-secondary btn-sm btn-logout">Logout</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ===== SIDEBAR NAVIGATION ===== -->
+<nav class="nav">
+    <button type="button" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Dashboard</span>
+    </button>
+    <button type="button" class="nav-item" data-page="learn">
+        <span class="nav-icon">📚</span>
+        <span class="nav-label">Learn</span>
+    </button>
+    <button type="button" class="nav-item" data-page="practice">
+        <span class="nav-icon">✏️</span>
+        <span class="nav-label">Practice</span>
+    </button>
+    <button type="button" class="nav-item" data-page="test">
+        <span class="nav-icon">📝</span>
+        <span class="nav-label">Live Test</span>
+        <span class="nav-badge">NEW</span>
+    </button>
+    <button type="button" class="nav-item" data-page="modules">
+        <span class="nav-icon">🧩</span>
+        <span class="nav-label">Modules</span>
+    </button>
+    <button type="button" class="nav-item" data-page="pyqs">
+        <span class="nav-icon">📄</span>
+        <span class="nav-label">PYQs</span>
+    </button>
+    <button type="button" class="nav-item" data-page="meetings">
+        <span class="nav-icon">🎥</span>
+        <span class="nav-label">Live Class</span>
+    </button>
+    <button type="button" class="nav-item" data-page="rank">
+        <span class="nav-icon">🏆</span>
+        <span class="nav-label">Rank Board</span>
+    </button>
+    <button type="button" class="nav-item" data-page="profile">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">My Zone</span>
+    </button>
+</nav>
+
+<button class="mobile-toggle">☰</button>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main">
+
+<!-- ==================== DASHBOARD ==================== -->
+<div class="page active" id="dashboard">
+    <div class="container">
+        <!-- Welcome -->
+        <div class="card card-purple mb-3">
+            <div style="font-size: 24px; font-weight: 800; margin-bottom: 6px;">👋 Hi <span class="welcome-name">Student</span></div>
+            <div style="font-size: 15px; color: var(--gray-300); margin-bottom: 12px;">Ready to improve your score today?</div>
+            <div style="font-size: 13px; color: var(--gray-400);">Track your learning progress, improve your score, and compete with other students.</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid-4 mb-3">
+            <div class="card stat-card">
+                <div class="stat-number text-orange dash-rank">Unranked</div>
+                <div class="stat-label">Your Rank</div>
+                <div class="stat-change up">Start testing to rank up</div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-number text-green dash-score">0 pts</div>
+                <div class="stat-label">Total Score</div>
+                <div class="stat-change up">Earn points by solving</div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-number text-purple" id="dashTests">0</div>
+                <div class="stat-label">Tests Taken</div>
+                <div class="stat-change up">Keep practicing!</div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-number text-green" id="dashStreak">0</div>
+                <div class="stat-label">Day Streak</div>
+                <div class="stat-change up">Daily practice wins</div>
+            </div>
+        </div>
+
+        <!-- Progress + Challenge -->
+        <div class="grid-2 mb-3">
+            <div class="card">
+                <div class="card-subtitle">Course Progress</div>
+                <div class="card-title" style="font-size: 28px; font-weight: 900;">0%</div>
+                <div class="progress-wrap">
+                    <div class="progress-bar-bg"><div class="progress-bar-fill purple dash-progress" data-width="0" style="width:0%"></div></div>
+                </div>
+                <p style="font-size: 12px; color: var(--gray-500); margin-top: 8px;">Complete modules to increase progress</p>
+            </div>
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                    <span style="font-size: 32px;">🔥</span>
+                    <div>
+                        <div class="card-title">Daily Challenge</div>
+                        <div class="card-text challenge-text">0/20 completed</div>
+                    </div>
+                </div>
+                <div class="progress-wrap">
+                    <div class="progress-bar-bg"><div class="progress-bar-fill orange dash-challenge" data-width="0" style="width:0%"></div></div>
+                </div>
+                <p style="font-size: 12px; color: var(--gray-500); margin-top: 8px;">Complete 20 questions and improve your rank</p>
+            </div>
+        </div>
+
+        <!-- Upcoming Test -->
+        <div class="card mb-3">
+            <div class="section-header">
+                <div>
+                    <div class="card-title" style="font-size: 20px;">📅 Upcoming Test</div>
+                    <div class="card-text">JEE Mock Test — Full Length • Tomorrow, 10:00 AM • 3 Hours</div>
+                </div>
+                <button class="btn btn-secondary btn-sm">Set Reminder</button>
+            </div>
+        </div>
+
+        <!-- Recommended -->
+        <div class="section-header">
+            <div>
+                <div class="section-title">Your Selected Stream</div>
+                <div class="section-subtitle">Only the stream selected during sign in will show here</div>
+            </div>
+        </div>
+        <div id="selectedStreamBox" class="mb-3">
+            <!-- Selected stream card populated by JS -->
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section-header">
+            <div class="section-title">Quick Actions</div>
+        </div>
+        <div class="grid-4">
+            <button class="card subject-card start-quiz" data-type="daily" style="border: none; text-align: left; color: inherit;">
+                <div class="subject-icon" style="background: linear-gradient(135deg, var(--purple), var(--purple-light)); font-size: 20px;">📝</div>
+                <div class="subject-info">
+                    <div class="card-title">Daily Quiz</div>
+                    <div class="card-text">20 Questions</div>
+                </div>
+            </button>
+            <button class="card subject-card start-quiz" data-type="mock" style="border: none; text-align: left; color: inherit;">
+                <div class="subject-icon" style="background: linear-gradient(135deg, var(--green), #34d399); font-size: 20px;">📄</div>
+                <div class="subject-info">
+                    <div class="card-title">Mock Test</div>
+                    <div class="card-text">Full Length</div>
+                </div>
+            </button>
+            <button class="card subject-card start-quiz" data-type="speed" style="border: none; text-align: left; color: inherit;">
+                <div class="subject-icon" style="background: linear-gradient(135deg, var(--orange), #fbbf24); font-size: 20px;">⏱️</div>
+                <div class="subject-info">
+                    <div class="card-title">Speed Test</div>
+                    <div class="card-text">10 Min Challenge</div>
+                </div>
+            </button>
+            <a href="#" data-page="meetings" class="card subject-card" style="border: none; text-align: left; color: inherit; text-decoration: none;">
+                <div class="subject-icon" style="background: linear-gradient(135deg, var(--blue), #60a5fa); font-size: 20px;">🎥</div>
+                <div class="subject-info">
+                    <div class="card-title">Join Class</div>
+                    <div class="card-text">Live Session</div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Premium Features -->
+        <div class="section-header mt-3">
+            <div>
+                <div class="section-title">Premium Student Tools</div>
+                <div class="section-subtitle">Extra features that make EduRank look like a professional coaching platform</div>
+            </div>
+        </div>
+        <div class="grid-3 mb-3">
+            <div class="card premium-feature-card">
+                <div class="premium-icon">🤖</div>
+                <div class="card-title">AI Doubt Assistant</div>
+                <div class="card-text">Students can type doubts and get instant concept explanation inside the website.</div>
+                <button class="btn btn-secondary btn-sm" onclick="App.showToast('AI Doubt Assistant demo is ready. Connect API later.', 'info')">Ask Doubt</button>
+            </div>
+            <div class="card premium-feature-card">
+                <div class="premium-icon">📅</div>
+                <div class="card-title">Study Planner</div>
+                <div class="card-text">Daily timetable, revision reminders, pending lessons and upcoming tests in one place.</div>
+                <button class="btn btn-secondary btn-sm" onclick="App.showToast('Study planner added as demo feature.', 'info')">View Planner</button>
+            </div>
+            <div class="card premium-feature-card">
+                <div class="premium-icon">👨‍👩‍👧</div>
+                <div class="card-title">Parent Report</div>
+                <div class="card-text">Attendance, test score, ranking, weak subjects and teacher remarks for parents.</div>
+                <button class="btn btn-secondary btn-sm" onclick="App.showToast('Parent report demo added.', 'info')">Open Report</button>
+            </div>
+            <div class="card premium-feature-card">
+                <div class="premium-icon">💳</div>
+                <div class="card-title">Fee & Payment</div>
+                <div class="card-text">Course fee status, payment receipt, UPI/Razorpay option and due date reminders.</div>
+                <button class="btn btn-secondary btn-sm" onclick="App.showToast('Payment section can be connected with Razorpay.', 'info')">Payment Status</button>
+            </div>
+            <div class="card premium-feature-card">
+                <div class="premium-icon">🏅</div>
+                <div class="card-title">Certificate</div>
+                <div class="card-text">Auto certificate option after completing modules, mock tests and course milestones.</div>
+                <button class="btn btn-secondary btn-sm" onclick="App.showToast('Certificate generator demo added.', 'info')">View Certificate</button>
+            </div>
+            <div class="card premium-feature-card">
+                <div class="premium-icon">📈</div>
+                <div class="card-title">Weakness Analysis</div>
+                <div class="card-text">Subject-wise accuracy, time taken, wrong answers and improvement suggestions.</div>
+                <button class="btn btn-secondary btn-sm" onclick="App.showPage('rank')">Analyze</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== LEARN ==================== -->
+<div class="page" id="learn">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <div class="section-title">Learn</div>
+                <div class="section-subtitle" id="learnSubtitle">Course-wise lessons will appear here after sign in</div>
+            </div>
+        </div>
+        <div id="learnContent" class="grid-3">
+            <!-- Course-wise learning content populated by JS -->
+        </div>
+        <div id="lessonWorkspace" class="module-workspace hidden">
+            <!-- Learn tab lesson opens here inside website -->
+        </div>
+    </div>
+</div>
+
+<!-- ==================== PRACTICE ==================== -->
+<div class="page" id="practice">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <div class="section-title">Practice Zone</div>
+                <div class="section-subtitle">Sharpen your skills with targeted practice</div>
+            </div>
+        </div>
+
+        <div class="card practice-item mb-2">
+            <div class="practice-icon" style="background: linear-gradient(135deg, var(--purple), var(--purple-light));">📝</div>
+            <div class="practice-meta">
+                <div class="card-title">Daily Quiz</div>
+                <div class="card-text">20 Questions • 15 Minutes • Mixed Subjects</div>
+            </div>
+            <button class="btn btn-primary btn-sm start-quiz" data-type="daily">Start Quiz</button>
+        </div>
+
+        <div class="card practice-item mb-2">
+            <div class="practice-icon" style="background: linear-gradient(135deg, var(--green), #34d399);">📄</div>
+            <div class="practice-meta">
+                <div class="card-title">Mock Test</div>
+                <div class="card-text">Full Length Exam • 3 Hours • JEE/NEET Pattern</div>
+            </div>
+            <button class="btn btn-primary btn-sm start-quiz" data-type="mock">Start Test</button>
+        </div>
+
+        <div class="card practice-item mb-2">
+            <div class="practice-icon" style="background: linear-gradient(135deg, var(--orange), #fbbf24);">⏱️</div>
+            <div class="practice-meta">
+                <div class="card-title">Speed Test</div>
+                <div class="card-text">10 Minute Challenge • 15 Questions • Time Pressure</div>
+            </div>
+            <button class="btn btn-primary btn-sm start-quiz" data-type="speed">Start Now</button>
+        </div>
+
+        <div class="card practice-item mb-2">
+            <div class="practice-icon" style="background: linear-gradient(135deg, var(--red), #f87171);">❌</div>
+            <div class="practice-meta">
+                <div class="card-title">Wrong Answer Practice</div>
+                <div class="card-text">Review mistakes • Improve weak areas • Smart revision</div>
+            </div>
+            <button class="btn btn-secondary btn-sm">Review</button>
+        </div>
+
+        <div class="card practice-item mb-2">
+            <div class="practice-icon" style="background: linear-gradient(135deg, var(--blue), #60a5fa);">📊</div>
+            <div class="practice-meta">
+                <div class="card-title">Previous Year Questions</div>
+                <div class="card-text">JEE/NEET PYQs • Chapter-wise • With Solutions</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="App.showPage('pyqs')">Browse PYQs</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== LIVE TEST ==================== -->
+<div class="page" id="test">
+    <div class="container">
+        <div class="quiz-timer hidden" id="quizTimer">15:00</div>
+        <div id="quizContainer">
+            <div class="text-center" style="padding: 80px 20px;">
+                <div style="font-size: 64px; margin-bottom: 24px;">📝</div>
+                <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 12px;">Live Test Center</h2>
+                <p style="font-size: 16px; color: var(--gray-400); max-width: 500px; margin: 0 auto 32px;">Choose a test from the Practice tab or click a quick action below to start your assessment.</p>
+                <div class="grid-3" style="max-width: 600px; margin: 0 auto;">
+                    <button class="card subject-card start-quiz" data-type="daily" style="border: none; text-align: center; color: inherit; flex-direction: column; gap: 8px;">
+                        <div style="font-size: 32px;">📝</div>
+                        <div class="card-title">Daily Quiz</div>
+                        <div class="card-text">20 Qs • 15 min</div>
+                    </button>
+                    <button class="card subject-card start-quiz" data-type="mock" style="border: none; text-align: center; color: inherit; flex-direction: column; gap: 8px;">
+                        <div style="font-size: 32px;">📄</div>
+                        <div class="card-title">Mock Test</div>
+                        <div class="card-text">Full Length</div>
+                    </button>
+                    <button class="card subject-card start-quiz" data-type="speed" style="border: none; text-align: center; color: inherit; flex-direction: column; gap: 8px;">
+                        <div style="font-size: 32px;">⏱️</div>
+                        <div class="card-title">Speed Test</div>
+                        <div class="card-text">10 Min</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MODULES ==================== -->
+<div class="page" id="modules">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <div class="section-title">Learning Modules</div>
+                <div class="section-subtitle">Structured courses to master every topic</div>
+            </div>
+        </div>
+        <div class="grid-4" id="modulesGrid">
+            <!-- Populated by JS -->
+        </div>
+        <div id="moduleWorkspace" class="module-workspace hidden">
+            <!-- Module lessons open here inside the same website -->
+        </div>
+    </div>
+</div>
+
+<!-- ==================== PYQs ==================== -->
+<div class="page" id="pyqs">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <div class="section-title">Previous Year Questions</div>
+                <div class="section-subtitle">Stream-wise PYQs: students see only the papers matching the stream selected during login.</div>
+            </div>
+        </div>
+
+        <div class="card pyq-real-hero mb-3">
+            <div class="pyq-real-hero-left">
+                <div class="pyq-real-icon">📚</div>
+                <div>
+                    <div class="card-title" style="font-size:22px;">PYQ Questions + Separate Answers Pack</div>
+                    <div class="card-text">JEE Main, JEE Advanced, NEET UG and CBSE papers are added inside the app. Each student sees only their selected stream papers.</div>
+                    <div class="pyq-pack-badges">
+                        <span class="badge badge-purple">JEE + NEET + CBSE Papers</span>
+                        <span class="badge badge-green">Separate Answer Keys</span>
+                        <span class="badge badge-orange">2016–2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card pyq-resource-hub mb-3" id="pyqUsefulResources">
+            <div class="pyq-resource-head">
+                <div>
+                    <div class="card-title" style="font-size:22px;">Useful Official PYQ Resources</div>
+                    <div class="card-text">Resources extracted from your uploaded PYQ Builder file. Use these for CBSE, JEE Main papers, marking schemes, sample papers and archive pages.</div>
+                </div>
+                <div class="pyq-resource-chip">Official Source Links</div>
+            </div>
+            <div class="pyq-resource-grid">
+                <div class="pyq-resource-card">
+                    <div class="pyq-resource-icon">🏫</div>
+                    <div class="pyq-resource-title">CBSE Question Papers</div>
+                    <div class="pyq-resource-text">Official CBSE question paper source page.</div>
+                    <div class="pyq-resource-actions">
+                        <button class="btn btn-primary btn-sm" onclick="App.openPYQResource('cbse_question')">Open Inside App</button>
+                        <a class="btn btn-secondary btn-sm" target="_blank" href="https://www.cbse.gov.in/cbsenew/question-paper.html">Source</a>
+                    </div>
+                </div>
+                <div class="pyq-resource-card">
+                    <div class="pyq-resource-icon">✅</div>
+                    <div class="pyq-resource-title">CBSE Marking Schemes</div>
+                    <div class="pyq-resource-text">Official CBSE answer/marking scheme source page.</div>
+                    <div class="pyq-resource-actions">
+                        <button class="btn btn-primary btn-sm" onclick="App.openPYQResource('cbse_marking')">Open Inside App</button>
+                        <a class="btn btn-secondary btn-sm" target="_blank" href="https://www.cbse.gov.in/cbsenew/marking-scheme.html">Source</a>
+                    </div>
+                </div>
+                <div class="pyq-resource-card">
+                    <div class="pyq-resource-icon">🧾</div>
+                    <div class="pyq-resource-title">CBSE Sample Papers</div>
+                    <div class="pyq-resource-text">Official CBSE sample paper page for practice.</div>
+                    <div class="pyq-resource-actions">
+                        <button class="btn btn-primary btn-sm" onclick="App.openPYQResource('cbse_sample')">Open Inside App</button>
+                        <a class="btn btn-secondary btn-sm" target="_blank" href="https://www.cbse.gov.in/cbsenew/samplepaper.html">Source</a>
+                    </div>
+                </div>
+                <div class="pyq-resource-card">
+                    <div class="pyq-resource-icon">🧪</div>
+                    <div class="pyq-resource-title">NTA JEE Main Archive</div>
+                    <div class="pyq-resource-text">Official JEE Main archive page used by the builder.</div>
+                    <div class="pyq-resource-actions">
+                        <button class="btn btn-primary btn-sm" onclick="App.openPYQResource('nta_archive')">Open Inside App</button>
+                        <a class="btn btn-secondary btn-sm" target="_blank" href="https://jeemain.nta.nic.in/document-category/archive/">Source</a>
+                    </div>
+                </div>
+                <div class="pyq-resource-card">
+                    <div class="pyq-resource-icon">📌</div>
+                    <div class="pyq-resource-title">JEE Main PYQ Reference</div>
+                    <div class="pyq-resource-text">Reference page included in your builder script.</div>
+                    <div class="pyq-resource-actions">
+                        <button class="btn btn-primary btn-sm" onclick="App.openPYQResource('mathongo_jee')">Open Inside App</button>
+                        <a class="btn btn-secondary btn-sm" target="_blank" href="https://www.mathongo.com/iit-jee/jee-main-previous-year-question-paper">Source</a>
+                    </div>
+                </div>
+                <div class="pyq-resource-card">
+                    <div class="pyq-resource-icon">⚙️</div>
+                    <div class="pyq-resource-title">PYQ Builder Script</div>
+                    <div class="pyq-resource-text">Download the Python/BAT builder from your uploaded file and run it on your laptop to fetch missing papers.</div>
+                    <div class="pyq-resource-actions">
+                        <a class="btn btn-primary btn-sm" href="downloads/pyq_builder_v5.py" download>Python</a>
+                        <a class="btn btn-secondary btn-sm" href="downloads/PYQ_Builder_V5.bat" download>BAT</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card pyq-real-filter-card mb-3">
+            <div class="grid-3">
+                <div>
+                    <label class="small-label">Selected Stream</label>
+                    <div id="realPyqStreamLabel" class="stream-chip">Auto from login</div>
+                </div>
+                <div>
+                    <label class="small-label">Year</label>
+                    <select id="realPyqYear" onchange="App.renderPYQs()">
+                        <option value="">All Years</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019">2019</option>
+                        <option value="2018">2018</option>
+                        <option value="2017">2017</option>
+                        <option value="2016">2016</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="small-label">Search</label>
+                    <input id="realPyqSearch" type="search" placeholder="Search paper, set, exam..." oninput="App.renderPYQs()">
+                </div>
+            </div>
+            <div id="realPyqStats" class="pyq-pack-stats"></div>
+        </div>
+
+        <div class="grid-3" id="pyqGrid">
+            <!-- Real PYQ cards populated by JS -->
+        </div>
+
+        <div id="pyqWorkspace" class="pyq-workspace hidden">
+            <!-- Question paper and answer key open here inside the same website -->
+        </div>
+    </div>
+</div>
+
+<!-- ==================== LIVE CLASS / MEETINGS ==================== -->
+<div class="page" id="meetings">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <div class="section-title">Live Classes</div>
+                <div class="section-subtitle">Join interactive sessions with expert faculty</div>
+            </div>
+        </div>
+
+        <div class="card card-purple mb-3">
+            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+                <div style="font-size: 40px;">🎥</div>
+                <div style="flex: 1;">
+                    <div class="card-title" style="font-size: 20px;">Online Meeting Integration</div>
+                    <div class="card-text">Connect via Zoom or Microsoft Teams for live doubt sessions, group studies, and faculty interactions.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="meetingsList">
+            <!-- Populated by JS -->
+        </div>
+
+        <div class="card mt-3">
+            <div class="section-header" style="margin-bottom: 16px;">
+                <div class="card-title">Schedule a New Meeting</div>
+            </div>
+            <div class="grid-2">
+                <a href="https://zoom.us/start/videomeeting" target="_blank" class="card" style="text-decoration: none; color: inherit; text-align: center; border-color: #2d8cff;">
+                    <div style="font-size: 40px; margin-bottom: 12px;">💻</div>
+                    <div class="card-title">Start Zoom Meeting</div>
+                    <div class="card-text">Instant video call with screen sharing</div>
+                </a>
+                <a href="https://teams.microsoft.com/_?lm=deeplink&lmsrc=homePageWeb&cmpid=WebSignIn" target="_blank" class="card" style="text-decoration: none; color: inherit; text-align: center; border-color: #6264a7;">
+                    <div style="font-size: 40px; margin-bottom: 12px;">👥</div>
+                    <div class="card-title">Start Teams Meeting</div>
+                    <div class="card-text">Collaborate with whiteboard & chat</div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== RANK BOARD ==================== -->
+<div class="page" id="rank">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <div class="section-title">Leaderboard</div>
+                <div class="section-subtitle">Compete with top performers nationwide</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="App.resetProgress()">Reset Progress to 0</button>
+        </div>
+
+        <div class="card card-purple mb-3">
+            <div class="grid-2" style="text-align: center;">
+                <div>
+                    <div style="font-size: 14px; color: var(--gray-300); margin-bottom: 8px;">Your Rank</div>
+                    <div style="font-size: 48px; font-weight: 900;" id="rankDisplay">#0</div>
+                </div>
+                <div>
+                    <div style="font-size: 14px; color: var(--gray-300); margin-bottom: 8px;">Your Score</div>
+                    <div style="font-size: 48px; font-weight: 900;" id="scoreDisplay">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-yellow mb-3">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="font-size: 36px;">🏆</div>
+                <div style="flex: 1;">
+                    <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7;">Top Performer</div>
+                    <div style="font-size: 20px; font-weight: 900; margin-top: 4px;">Aarav Sharma</div>
+                </div>
+                <div style="font-size: 20px; font-weight: 900;">985 pts</div>
+            </div>
+        </div>
+
+        <div style="font-size: 16px; font-weight: 700; margin-bottom: 16px;">Top 10 Students</div>
+
+        <div class="leaderboard-row rank-gold">
+            <div class="rank-num" style="background: rgba(255,255,255,0.3);">1</div>
+            <div class="rank-name">Aarav Sharma</div>
+            <div class="rank-score">985</div>
+        </div>
+        <div class="leaderboard-row rank-silver">
+            <div class="rank-num" style="background: rgba(255,255,255,0.3);">2</div>
+            <div class="rank-name">Priya Patel</div>
+            <div class="rank-score">942</div>
+        </div>
+        <div class="leaderboard-row rank-bronze">
+            <div class="rank-num" style="background: rgba(255,255,255,0.2);">3</div>
+            <div class="rank-name">Rohan Gupta</div>
+            <div class="rank-score">901</div>
+        </div>
+        <div class="leaderboard-row card" style="padding: 14px 20px;">
+            <div class="rank-num" style="background: var(--navy-light); color: var(--text-primary);">4</div>
+            <div class="rank-name">Sneha Reddy</div>
+            <div class="rank-score" style="color: var(--gray-400);">876</div>
+        </div>
+        <div class="leaderboard-row card" style="padding: 14px 20px;">
+            <div class="rank-num" style="background: var(--navy-light); color: var(--text-primary);">5</div>
+            <div class="rank-name">Vikram Singh</div>
+            <div class="rank-score" style="color: var(--gray-400);">854</div>
+        </div>
+        <div class="leaderboard-row card" style="padding: 14px 20px;">
+            <div class="rank-num" style="background: var(--navy-light); color: var(--text-primary);">6</div>
+            <div class="rank-name">Ananya Desai</div>
+            <div class="rank-score" style="color: var(--gray-400);">832</div>
+        </div>
+        <div class="leaderboard-row card" style="padding: 14px 20px;">
+            <div class="rank-num" style="background: var(--navy-light); color: var(--text-primary);">7</div>
+            <div class="rank-name">Karan Mehta</div>
+            <div class="rank-score" style="color: var(--gray-400);">810</div>
+        </div>
+        <div class="leaderboard-row card" style="padding: 14px 20px;">
+            <div class="rank-num" style="background: var(--navy-light); color: var(--text-primary);">8</div>
+            <div class="rank-name">Neha Kapoor</div>
+            <div class="rank-score" style="color: var(--gray-400);">795</div>
+        </div>
+        <div class="leaderboard-row card" style="padding: 14px 20px;">
+            <div class="rank-num" style="background: var(--navy-light); color: var(--text-primary);">9</div>
+            <div class="rank-name">Arjun Nair</div>
+            <div class="rank-score" style="color: var(--gray-400);">778</div>
+        </div>
+        <div class="leaderboard-row card" style="padding: 14px 20px;">
+            <div class="rank-num" style="background: var(--navy-light); color: var(--text-primary);">10</div>
+            <div class="rank-name">Divya Iyer</div>
+            <div class="rank-score" style="color: var(--gray-400);">765</div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MY ZONE ==================== -->
+<div class="page" id="profile">
+    <div class="container">
+        <div class="card card-purple profile-header mb-3">
+            <div class="profile-avatar">S</div>
+            <div class="profile-info">
+                <h2 class="profile-name">Student</h2>
+                <p>Exam Preparation • JEE/NEET Aspirant</p>
+                <div style="margin-top: 12px;"><span class="badge badge-purple">Silver Learner</span> <span class="badge badge-orange">Next: Gold</span></div>
+            </div>
+        </div>
+
+        <div class="grid-3 mb-3">
+            <div class="card stat-card">
+                <div class="stat-number text-purple" id="profileLessons">42</div>
+                <div class="stat-label">Lessons Done</div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-number text-orange" id="profileBadges">6</div>
+                <div class="stat-label">Badges Earned</div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-number text-green" id="profileTests">12</div>
+                <div class="stat-label">Tests Taken</div>
+            </div>
+        </div>
+
+        <div class="card mb-3" style="display: flex; align-items: center; gap: 16px;">
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, var(--yellow), var(--orange)); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;">📈</div>
+            <div style="flex: 1;">
+                <div style="font-size: 12px; color: var(--gray-500); text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">Current Level</div>
+                <div class="card-title" style="margin-top: 4px;">Silver Learner</div>
+            </div>
+            <div style="font-size: 13px; color: var(--orange); font-weight: 700;">Next: Gold</div>
+        </div>
+
+        <div class="section-title" style="font-size: 20px; margin-bottom: 16px;">Achievements</div>
+        <div class="achieve-grid mb-3">
+            <div class="card achieve-item">
+                <div class="achieve-icon">🥇</div>
+                <div class="achieve-name">First Win</div>
+                <div style="font-size: 12px; color: var(--gray-500); margin-top: 4px;">Completed first test</div>
+            </div>
+            <div class="card achieve-item">
+                <div class="achieve-icon">🔥</div>
+                <div class="achieve-name">7 Day Streak</div>
+                <div style="font-size: 12px; color: var(--gray-500); margin-top: 4px;">Practiced 7 days</div>
+            </div>
+            <div class="card achieve-item">
+                <div class="achieve-icon">⭐</div>
+                <div class="achieve-name">Top 500</div>
+                <div style="font-size: 12px; color: var(--gray-500); margin-top: 4px;">Reached top 500</div>
+            </div>
+            <div class="card achieve-item">
+                <div class="achieve-icon">🎯</div>
+                <div class="achieve-name">Sharp Shooter</div>
+                <div style="font-size: 12px; color: var(--gray-500); margin-top: 4px;">90% accuracy</div>
+            </div>
+            <div class="card achieve-item">
+                <div class="achieve-icon">⚡</div>
+                <div class="achieve-name">Speed Demon</div>
+                <div style="font-size: 12px; color: var(--gray-500); margin-top: 4px;">Speed test winner</div>
+            </div>
+            <div class="card achieve-item">
+                <div class="achieve-icon">📚</div>
+                <div class="achieve-name">Bookworm</div>
+                <div style="font-size: 12px; color: var(--gray-500); margin-top: 4px;">50 lessons done</div>
+            </div>
+        </div>
+
+        <div class="section-title" style="font-size: 20px; margin-bottom: 16px;">Saved Courses</div>
+        <div class="card mb-2" style="display: flex; align-items: center; gap: 12px;">
+            <div style="font-size: 20px;">🔖</div>
+            <div style="font-size: 15px; font-weight: 600; flex: 1;">JEE Advanced Complete Course</div>
+            <div style="font-size: 12px; color: var(--gray-500);">78% complete</div>
+        </div>
+        <div class="card mb-2" style="display: flex; align-items: center; gap: 12px;">
+            <div style="font-size: 20px;">🔖</div>
+            <div style="font-size: 15px; font-weight: 600; flex: 1;">NEET Biology Masterclass</div>
+            <div style="font-size: 12px; color: var(--gray-500);">45% complete</div>
+        </div>
+    </div>
+</div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container">
+        <div style="font-size: 22px; font-weight: 900; margin-bottom: 8px; color: var(--white);">EduRank</div>
+        <div style="font-size: 13px; color: var(--gray-500); margin-bottom: 20px; letter-spacing: 2px; text-transform: uppercase;">Learn. Practice. Rank Up.</div>
+        <div class="footer-links">
+            <a href="#" data-page="dashboard">Dashboard</a>
+            <a href="#" data-page="learn">Learn</a>
+            <a href="#" data-page="practice">Practice</a>
+            <a href="#" data-page="test">Live Test</a>
+            <a href="#" data-page="modules">Modules</a>
+            <a href="#" data-page="pyqs">PYQs</a>
+            <a href="#" data-page="meetings">Live Class</a>
+            <a href="#" data-page="rank">Rank Board</a>
+        </div>
+        <div style="margin-top: 20px; font-size: 12px; color: var(--gray-600);">© 2026 EduRank. All Rights Reserved.</div>
+    </div>
+</footer>
+
+<!-- ===== SIGN IN MODAL / MOBILE STYLE LOGIN SCREEN ===== -->
+<div class="modal-overlay login-style-overlay active" id="signinModal">
+    <div class="mobile-login-card">
+        <button class="modal-close login-close">×</button>
+
+        <div class="login-logo-wrap">
+            <div class="login-logo-mark">E</div>
+        </div>
+        <div class="login-heading">LOGIN</div>
+        <div class="login-hero-copy">
+            <div class="login-kicker">AI-powered coaching dashboard</div>
+            <h2>Choose your stream and enter your premium learning zone</h2>
+            <p>Personal PYQs, modules, live classes, ranking and AI tutor appear only for the selected course.</p>
+            <div class="login-feature-row">
+                <span>🤖 AI Tutor</span><span>📄 Stream PYQs</span><span>🏆 Rank Board</span>
+            </div>
+        </div>
+
+        <form id="signinForm" class="login-form">
+            <div class="stream-login-box">
+                <label>Choose Stream</label>
+                <select id="signinStream" required>
+                    <option value="">Select your course</option>
+                    <option value="JEE Main">JEE Main</option>
+                    <option value="JEE Advanced">JEE Advanced</option>
+                    <option value="NEET UG">NEET UG</option>
+                    <option value="Class 11">Class 11</option>
+                    <option value="Class 12">Class 12</option>
+                    <option value="Foundation">Foundation</option>
+                </select>
+            </div>
+
+            <div class="auth-mode-row">
+                <label class="auth-mode-pill">
+                    <input type="radio" name="loginMode" value="password" checked>
+                    <span>Password</span>
+                </label>
+                <label class="auth-mode-pill">
+                    <input type="radio" name="loginMode" value="otp">
+                    <span>OTP</span>
+                </label>
+            </div>
+
+            <div class="login-line-field">
+                <input type="text" id="signinEmail" placeholder="Mobile No./Email ID" required>
+            </div>
+            <div class="login-line-field">
+                <input type="password" id="signinPassword" placeholder="Password" required>
+            </div>
+
+            <div class="form-error" id="signinError">Please select stream and enter valid details</div>
+
+            <button type="submit" class="login-main-btn">Login</button>
+            <div class="forgot-link" onclick="App.showToast('Password reset demo. Connect email/SMS later.', 'info')">Forgot Password?</div>
+
+            <button type="button" class="google-login-btn btn-google-signin">
+                <span>G</span> Continue with Google
+            </button>
+        </form>
+
+        <div class="login-call-box">
+            <div>Call Us</div>
+            <strong>807 666 4925</strong>
+        </div>
+        <div class="login-copyright">2026 © EduRank</div>
+
+        <div class="modal-footer login-footer-switch">
+            New here? <a class="switch-auth" data-target="signup">Create account</a>
+        </div>
+    </div>
+</div>
+
+<!-- ===== SIGN UP MODAL ===== -->
+<div class="modal-overlay login-style-overlay" id="signupModal">
+    <div class="mobile-login-card signup-card">
+        <button class="modal-close login-close">×</button>
+
+        <div class="login-logo-wrap">
+            <div class="login-logo-mark">E</div>
+        </div>
+        <div class="login-heading">CREATE ACCOUNT</div>
+        <div class="login-hero-copy">
+            <div class="login-kicker">Start from zero. Rank up daily.</div>
+            <h2>Create your student profile</h2>
+            <p>Your selected stream controls dashboard, PYQs, modules and AI tutor suggestions.</p>
+            <div class="login-feature-row">
+                <span>✅ 0 Points Start</span><span>📚 Course Modules</span><span>🎥 Live Class</span>
+            </div>
+        </div>
+
+        <form id="signupForm" class="login-form">
+            <div class="login-line-field">
+                <input type="text" id="signupName" placeholder="Student Name" required>
+            </div>
+            <div class="stream-login-box">
+                <label>Choose Stream</label>
+                <select id="signupStream" required>
+                    <option value="">Select your course</option>
+                    <option value="JEE Main">JEE Main</option>
+                    <option value="JEE Advanced">JEE Advanced</option>
+                    <option value="NEET UG">NEET UG</option>
+                    <option value="Class 11">Class 11</option>
+                    <option value="Class 12">Class 12</option>
+                    <option value="Foundation">Foundation</option>
+                </select>
+            </div>
+            <div class="login-line-field">
+                <input type="text" id="signupEmail" placeholder="Mobile No./Email ID" required>
+            </div>
+            <div class="login-line-field">
+                <input type="password" id="signupPassword" placeholder="Create Password" required minlength="4">
+            </div>
+
+            <div class="form-error" id="signupError">Please fill all fields correctly</div>
+
+            <button type="submit" class="login-main-btn">Create Account</button>
+            <button type="button" class="google-login-btn btn-google-signup">
+                <span>G</span> Continue with Google
+            </button>
+        </form>
+
+        <div class="login-call-box">
+            <div>Call Us</div>
+            <strong>807 666 4925</strong>
+        </div>
+        <div class="login-copyright">2026 © EduRank</div>
+
+        <div class="modal-footer login-footer-switch">
+            Already have an account? <a class="switch-auth" data-target="signin">Sign in</a>
+        </div>
+    </div>
+</div>
+
+
+<!-- ===== PREMIUM AI BOT ===== -->
+<div class="ai-bot-widget" id="aiBotWidget" aria-live="polite">
+    <button class="ai-bot-launcher" id="aiBotLauncher" type="button" title="Ask EduRank AI">
+        <span class="ai-bot-orb">🤖</span>
+        <span class="ai-bot-launcher-text">Ask AI</span>
+    </button>
+
+    <div class="ai-bot-panel" id="aiBotPanel">
+        <div class="ai-bot-header">
+            <div class="ai-bot-title-wrap">
+                <div class="ai-bot-avatar">AI</div>
+                <div>
+                    <div class="ai-bot-title">EduRank AI Tutor</div>
+                    <div class="ai-bot-subtitle" id="aiBotCourseLabel">Stream-aware doubt assistant</div>
+                </div>
+            </div>
+            <div class="ai-bot-header-actions">
+                <button type="button" class="ai-mini-btn" id="aiBotClear">Clear</button>
+                <button type="button" class="ai-close-btn" id="aiBotClose">×</button>
+            </div>
+        </div>
+
+        <div class="ai-bot-premium-strip">
+            <span>⚡ Concept Explainer</span>
+            <span>📝 MCQ Generator</span>
+            <span>📊 Study Planner</span>
+        </div>
+
+        <div class="ai-bot-controls">
+            <select id="aiBotMode">
+                <option value="doubt">Doubt Solver</option>
+                <option value="explain">Explain Topic</option>
+                <option value="mcq">Generate MCQs</option>
+                <option value="plan">Study Plan</option>
+                <option value="pyq">PYQ Strategy</option>
+            </select>
+            <select id="aiBotSubject">
+                <option value="Auto">Auto Subject</option>
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Maths">Maths</option>
+                <option value="Biology">Biology</option>
+                <option value="Boards">Class 11/12 Boards</option>
+            </select>
+        </div>
+
+        <div class="ai-bot-messages" id="aiBotMessages">
+            <div class="ai-msg ai-msg-bot">
+                <div class="ai-msg-bubble">
+                    <strong>Welcome to EduRank AI Tutor.</strong><br>
+                    Ask any doubt, request MCQs, a study plan, formulas, or PYQ strategy. I will answer according to your selected stream.
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-bot-quick">
+            <button type="button" data-ai-prompt="Make today's study plan">Study Plan</button>
+            <button type="button" data-ai-prompt="Generate 5 MCQs for my stream">5 MCQs</button>
+            <button type="button" data-ai-prompt="Explain this topic simply">Explain</button>
+            <button type="button" data-ai-prompt="How should I practice PYQs?">PYQ Strategy</button>
+        </div>
+
+        <div class="ai-bot-input-row">
+            <textarea id="aiBotInput" rows="1" placeholder="Ask your doubt here..."></textarea>
+            <button type="button" id="aiBotSend">Send</button>
+        </div>
+        <div class="ai-bot-footer-note">Live AI ready via secure backend API. Add OPENAI_API_KEY in Netlify environment variables.</div>
+    </div>
+</div>
+
+<script src="pyq_questions_manifest.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

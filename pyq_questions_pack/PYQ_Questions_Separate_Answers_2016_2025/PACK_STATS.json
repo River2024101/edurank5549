@@ -1,0 +1,5 @@
+{
+  "question_papers": 43,
+  "separate_answer_files": 43,
+  "structure": "Each paper in its own folder with Question_Paper.pdf and Answer_Key.txt"
+}

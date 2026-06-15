@@ -1,0 +1,7 @@
+Exam: NEET UG
+Year: 2020
+Paper/Set: English_Set_E2
+
+Separate answer file created as requested.
+Official answer key/solutions were not bundled in the earlier source pack for this paper.
+Please place the final answer key here if you want exact answers in-app.
